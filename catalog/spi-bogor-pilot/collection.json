@@ -1,0 +1,52 @@
+{
+  "type": "Collection",
+  "id": "spi-bogor-pilot",
+  "stac_version": "1.1.0",
+  "description": "Fictional city\u2013suburban\u2013village corridor for integration testing",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Indonesia Spatial Progress Index"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.apache.org/licenses/LICENSE-2.0",
+      "type": "text/html"
+    },
+    {
+      "rel": "item",
+      "href": "./spi-bogor-pilot-2025/spi-bogor-pilot-2025.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Indonesia Spatial Progress Index"
+    }
+  ],
+  "title": "SPI Bogor pilot",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          106.68,
+          -6.67,
+          106.86,
+          -6.574800000000001
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "Apache-2.0"
+}

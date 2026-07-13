@@ -1,0 +1,27 @@
+name: Indicator proposal
+description: Propose or revise an SPI indicator
+title: "indicator: "
+labels: [indicator, needs-method-review]
+body:
+  - type: textarea
+    id: policy-question
+    attributes:
+      label: Policy question
+      description: What decision should this indicator improve?
+    validations: { required: true }
+  - type: input
+    id: definition
+    attributes:
+      label: Exact numerator, denominator, unit, and direction
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes:
+      label: Proposed source and license
+      description: Include temporal coverage, spatial resolution, and redistribution rights.
+    validations: { required: true }
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Bias, uncertainty, privacy, and missingness
+    validations: { required: true }

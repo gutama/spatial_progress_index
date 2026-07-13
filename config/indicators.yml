@@ -1,0 +1,93 @@
+schema_version: "0.1.0"
+score_range: [0, 100]
+grid:
+  id: indonesia-equal-area-1km
+  national_resolution_m: 1000
+  urban_resolution_m: 250
+
+pillars:
+  T:
+    name_id: Efisiensi waktu
+    indicators:
+      - code: commute_time
+        name_id: Rata-rata waktu tempuh harian
+        unit: minute
+        higher_is_better: false
+        policy_floor: 90
+        policy_target: 25
+        source_tier: agreement
+      - code: congestion_loss
+        name_id: Waktu hilang karena kemacetan
+        unit: hour_per_year
+        higher_is_better: false
+        policy_floor: 200
+        policy_target: 10
+        source_tier: agreement
+  A:
+    name_id: Akses layanan
+    indicators:
+      - code: basic_service_30m
+        name_id: Penduduk mencapai layanan dasar dalam 30 menit
+        unit: percent_population
+        higher_is_better: true
+        policy_floor: 20
+        policy_target: 95
+        source_tier: open
+      - code: access_inequality
+        name_id: Ketimpangan spasial akses kesehatan dan pendidikan
+        unit: index
+        higher_is_better: false
+        policy_floor: 0.8
+        policy_target: 0.1
+        source_tier: open
+  E:
+    name_id: Kualitas lingkungan
+    indicators:
+      - code: accessible_green_space
+        name_id: Ruang hijau yang dapat diakses per kapita
+        unit: square_metre_per_capita
+        higher_is_better: true
+        policy_floor: 2
+        policy_target: 30
+        source_tier: open
+      - code: natural_capital_change
+        name_id: Perubahan modal alam
+        unit: percent_five_year
+        higher_is_better: true
+        policy_floor: -10
+        policy_target: 5
+        source_tier: open
+  R:
+    name_id: Ketahanan risiko
+    indicators:
+      - code: flood_heat_exposure
+        name_id: Penduduk terpapar banjir dan panas ekstrem
+        unit: percent_population
+        higher_is_better: false
+        policy_floor: 80
+        policy_target: 5
+        source_tier: open
+  I:
+    name_id: Inklusi spasial
+    indicators:
+      - code: urban_land_productivity
+        name_id: Produktivitas lahan perkotaan
+        unit: index
+        higher_is_better: true
+        policy_floor: 20
+        policy_target: 90
+        source_tier: open
+      - code: housing_transport_affordability
+        name_id: Keterjangkauan perumahan dan transportasi
+        unit: percent_income
+        higher_is_better: false
+        policy_floor: 70
+        policy_target: 25
+        source_tier: agreement
+      - code: financial_digital_access
+        name_id: Akses keuangan dan pembayaran digital
+        unit: percent_adult
+        higher_is_better: true
+        policy_floor: 20
+        policy_target: 95
+        source_tier: agreement

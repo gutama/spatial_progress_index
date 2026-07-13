@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the repository release."
+title: "Indonesia Spatial Progress Index"
+type: software
+version: 0.1.0
+date-released: 2026-07-13
+license: Apache-2.0
+authors:
+  - name: "SPI Indonesia contributors"
+abstract: "Open geospatial infrastructure for an auditable Spatial Progress Index for Indonesia."

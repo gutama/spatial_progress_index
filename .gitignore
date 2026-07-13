@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+apps/web/dist/
+
+# Runtime and secrets
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Generated geospatial data
+data/raw/**
+data/curated/**
+!data/raw/.gitkeep
+!data/curated/.gitkeep
+*.tif
+*.tiff
+*.parquet
+*.geoparquet
+*.gpkg
+*.pmtiles
+
+# QGIS user state
+qgis/*.qgd
+qgis/*.qgz~
+qgis/*.qgs~

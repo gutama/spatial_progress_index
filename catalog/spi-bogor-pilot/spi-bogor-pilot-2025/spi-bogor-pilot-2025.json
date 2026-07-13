@@ -1,0 +1,116 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [],
+  "id": "spi-bogor-pilot-2025",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          106.68,
+          -6.67
+        ],
+        [
+          106.68,
+          -6.61
+        ],
+        [
+          106.7,
+          -6.6056
+        ],
+        [
+          106.78,
+          -6.588
+        ],
+        [
+          106.84,
+          -6.574800000000001
+        ],
+        [
+          106.86,
+          -6.574800000000001
+        ],
+        [
+          106.86,
+          -6.6348
+        ],
+        [
+          106.82000000000001,
+          -6.6436
+        ],
+        [
+          106.74000000000001,
+          -6.6612
+        ],
+        [
+          106.7,
+          -6.67
+        ],
+        [
+          106.68,
+          -6.67
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    106.68,
+    -6.67,
+    106.86,
+    -6.574800000000001
+  ],
+  "properties": {
+    "spi:status": "simulated",
+    "spi:grid_size": "1 km demonstration",
+    "spi:score_version": "0.1.0",
+    "datetime": "2025-01-01T00:00:00Z"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Indonesia Spatial Progress Index"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "SPI Bogor pilot"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "SPI Bogor pilot"
+    }
+  ],
+  "assets": {
+    "access-score-cog": {
+      "href": "../../../data/curated/access_score.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Demonstration access score COG",
+      "roles": [
+        "data"
+      ]
+    },
+    "grid-geoparquet": {
+      "href": "../../../data/curated/spi_grid.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SPI grid scores as GeoParquet 1.1",
+      "roles": [
+        "data"
+      ]
+    },
+    "sample-grid": {
+      "href": "../../../data/sample/spi_grid.geojson",
+      "type": "application/geo+json",
+      "title": "Small committed GeoJSON used before bootstrap",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "collection": "spi-bogor-pilot"
+}

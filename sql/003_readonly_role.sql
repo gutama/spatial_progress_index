@@ -1,0 +1,11 @@
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'spi_reader') THEN
+    CREATE ROLE spi_reader NOLOGIN;
+  END IF;
+END
+$$;
+
+GRANT USAGE ON SCHEMA spi TO spi_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA spi TO spi_reader;
+ALTER DEFAULT PRIVILEGES IN SCHEMA spi GRANT SELECT ON TABLES TO spi_reader;

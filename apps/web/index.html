@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MapLibre client for the Indonesia Spatial Progress Index" />
+    <title>SPI Indonesia · Open Map</title>
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <header>
+          <p class="eyebrow">Open geospatial prototype</p>
+          <h1>Indonesia Spatial Progress Index</h1>
+          <p>STAC · COG · GeoParquet · PostGIS · Dask</p>
+        </header>
+
+        <section class="score-card" aria-live="polite">
+          <span>SPI area terlihat</span>
+          <strong id="summary-score">—</strong>
+          <small>Rata-rata tidak berbobot · data simulasi</small>
+        </section>
+
+        <section>
+          <h2>Lapisan</h2>
+          <div class="button-grid" id="layer-control" aria-label="Pilih lapisan">
+            <button class="active" data-field="spi">SPI</button>
+            <button data-field="T">T</button>
+            <button data-field="A">A</button>
+            <button data-field="E">E</button>
+            <button data-field="R">R</button>
+            <button data-field="I">I</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Zona</h2>
+          <div class="zone-list" id="zone-control">
+            <button class="active" data-zone="all"><span>Semua zona</span><b id="count-all">—</b></button>
+            <button data-zone="city"><span>Kota</span><b id="count-city">—</b></button>
+            <button data-zone="suburb"><span>Suburban</span><b id="count-suburb">—</b></button>
+            <button data-zone="village"><span>Desa</span><b id="count-village">—</b></button>
+          </div>
+        </section>
+
+        <footer>
+          <span class="status-dot"></span>
+          <span id="api-status">Menghubungkan API…</span>
+        </footer>
+      </aside>
+
+      <section class="map-panel">
+        <div class="map-header">
+          <div><span>Pilot</span><strong>Bogor Raya · koridor fiktif</strong></div>
+          <a href="http://localhost:8000/docs" target="_blank" rel="noreferrer">API docs ↗</a>
+        </div>
+        <div id="map" aria-label="Peta interaktif grid SPI"></div>
+        <div class="legend">
+          <span><i class="low"></i>Rendah</span>
+          <span><i class="mid"></i>Sedang</span>
+          <span><i class="high"></i>Tinggi</span>
+          <span><i class="top"></i>Sangat tinggi</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

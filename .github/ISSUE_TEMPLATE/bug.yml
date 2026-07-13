@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible code, data-contract, or rendering problem
+title: "bug: "
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: observed
+    attributes: { label: Observed behavior }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behavior }
+    validations: { required: true }
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include commands, run ID, and non-sensitive logs.
+    validations: { required: true }
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed credentials and person-level data from this report.
+          required: true

@@ -1,0 +1,102 @@
+name: spi
+
+x-python: &python-service
+  build:
+    context: .
+  env_file: .env
+  volumes:
+    - ./src:/workspace/src:ro
+    - ./apps/api:/workspace/apps/api:ro
+    - ./catalog:/workspace/catalog
+    - ./data:/workspace/data
+  depends_on:
+    db:
+      condition: service_healthy
+    minio:
+      condition: service_started
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-spi}
+      POSTGRES_USER: ${POSTGRES_USER:-spi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spi-local-only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis-data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-spi} -d ${POSTGRES_DB:-spi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: ${MINIO_IMAGE:-quay.io/minio/minio:latest}
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-spiadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-spi-local-secret}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - object-data:/data
+  create-bucket:
+    image: ${MINIO_MC_IMAGE:-quay.io/minio/mc:latest}
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >-
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-spiadmin} ${MINIO_ROOT_PASSWORD:-spi-local-secret}; do sleep 2; done;
+      mc mb --ignore-existing local/${S3_BUCKET:-spi};
+      mc anonymous set download local/${S3_BUCKET:-spi}/published;
+      "
+
+  api:
+    <<: *python-service
+    command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+
+  dask-scheduler:
+    <<: *python-service
+    command: dask scheduler --host 0.0.0.0
+    ports:
+      - "8786:8786"
+      - "8787:8787"
+
+  dask-worker:
+    <<: *python-service
+    command: dask worker tcp://dask-scheduler:8786 --nworkers 2 --nthreads 2 --memory-limit 2GB
+    deploy:
+      replicas: 2
+    depends_on:
+      dask-scheduler:
+        condition: service_started
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    volumes:
+      - ./apps/web:/app
+      - web-node-modules:/app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  postgis-data:
+  object-data:
+  web-node-modules:
