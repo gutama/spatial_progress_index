@@ -44,10 +44,13 @@ dependencies = [
 dev = [
   "httpx>=0.28,<1",
   "mypy>=1.14,<2",
+  "pandas-stubs>=2.2,<3",
   "pre-commit>=4.0,<5",
   "pytest>=8.3,<9",
   "pytest-cov>=6.0,<7",
   "ruff>=0.9,<1",
+  "types-geopandas>=1.0,<2",
+  "types-shapely>=2.0,<3",
 ]
 
 [project.scripts]
@@ -73,3 +76,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.12"
 strict = true
 packages = ["spi"]
+
+[[tool.mypy.overrides]]
+module = ["rasterio.*", "rio_cogeo.*"]
+ignore_missing_imports = true

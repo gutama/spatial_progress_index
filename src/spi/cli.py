@@ -6,6 +6,7 @@ import typer
 from rio_cogeo.cogeo import cog_validate
 
 from spi.config import get_settings
+from spi.io.sample import write_sample_geojson
 from spi.pipelines.bootstrap import run_bootstrap
 
 app = typer.Typer(no_args_is_help=True, help="Indonesia Spatial Progress Index toolkit")
@@ -36,13 +37,22 @@ def validate() -> None:
 
     catalog = pystac.Catalog.from_file(str(catalog_path))
     catalog.validate_all()
-    metadata = parquet.read_metadata(geoparquet_path).metadata or {}
+    metadata = parquet.read_metadata(geoparquet_path).metadata or {}  # type: ignore[no-untyped-call]
     if b"geo" not in metadata:
         raise typer.BadParameter("GeoParquet file does not contain GeoParquet metadata")
     valid_cog, errors, warnings = cog_validate(cog_path)
     if not valid_cog:
         raise typer.BadParameter(f"COG validation failed: {errors}; warnings={warnings}")
     typer.echo("STAC, GeoParquet, and COG validation passed")
+
+
+@app.command("write-sample")
+def write_sample() -> None:
+    """Regenerate the committed zero-data sample from the pilot generator."""
+
+    settings = get_settings()
+    path = write_sample_geojson(settings.project_root / "data" / "sample" / "spi_grid.geojson")
+    typer.echo(f"Wrote {path}")
 
 
 @app.command("print-config")

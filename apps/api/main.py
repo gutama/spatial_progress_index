@@ -40,6 +40,21 @@ def metadata() -> dict[str, object]:
     }
 
 
+_geojson_cache: dict[Path, tuple[float, dict[str, object]]] = {}
+
+
+def _load_geojson(path: Path) -> dict[str, object]:
+    """Parse a GeoJSON file once per modification instead of once per request."""
+
+    modified = path.stat().st_mtime
+    cached = _geojson_cache.get(path)
+    if cached is not None and cached[0] == modified:
+        return cached[1]
+    payload: dict[str, object] = json.loads(path.read_text(encoding="utf-8"))
+    _geojson_cache[path] = (modified, payload)
+    return payload
+
+
 @app.get("/api/v1/grid")
 def grid() -> JSONResponse:
     path = settings.curated_dir / "spi_grid.geojson"
@@ -48,7 +63,7 @@ def grid() -> JSONResponse:
         path = sample
     if not path.exists():
         raise HTTPException(status_code=404, detail="Run `spi bootstrap` to generate the grid")
-    return JSONResponse(content=json.loads(path.read_text(encoding="utf-8")))
+    return JSONResponse(content=_load_geojson(path))
 
 
 @app.get("/stac/catalog.json", response_class=FileResponse)

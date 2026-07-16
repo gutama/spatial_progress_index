@@ -13,11 +13,17 @@
 ```bash
 ruff check .
 ruff format --check .
+mypy
 pytest
 spi bootstrap
 spi validate
 cd apps/web && npm run build
 ```
+
+The committed sample at `data/sample/spi_grid.geojson` is generated, not
+hand-edited: after changing the pilot generator run `spi write-sample` and
+commit the result. A contract test fails if the file drifts from the
+generator.
 
 ## Adding an indicator
 

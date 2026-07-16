@@ -4,9 +4,14 @@ x-python: &python-service
   build:
     context: .
   env_file: .env
+  environment:
+    # Pin the data/catalog root to the compose mounts below regardless of
+    # how the spi package was installed inside the image.
+    PROJECT_ROOT: /workspace
   volumes:
     - ./src:/workspace/src:ro
     - ./apps/api:/workspace/apps/api:ro
+    - ./config:/workspace/config:ro
     - ./catalog:/workspace/catalog
     - ./data:/workspace/data
   depends_on:
