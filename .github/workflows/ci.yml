@@ -25,6 +25,8 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      - name: Type check
+        run: mypy
       - name: Test
         run: pytest --cov=spi --cov-report=term-missing
       - name: Build and validate open geospatial assets

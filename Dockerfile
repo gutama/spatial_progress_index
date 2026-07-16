@@ -12,6 +12,16 @@ WORKDIR /workspace
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 COPY apps/api ./apps/api
-RUN pip install --no-cache-dir ".[dev]"
+COPY config ./config
+COPY catalog ./catalog
+COPY data/sample ./data/sample
+
+# Editable install keeps the package rooted at /workspace/src so
+# Settings.project_root resolves to /workspace, where compose mounts
+# ./data and ./catalog. A regular install would anchor it in site-packages.
+RUN pip install --no-cache-dir -e . \
+    && useradd --create-home --uid 1000 spi \
+    && chown -R spi:spi /workspace
+USER spi
 
 CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

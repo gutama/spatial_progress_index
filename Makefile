@@ -31,6 +31,7 @@ test: ## Run Python tests
 lint: ## Run Python and web linters
 	ruff check .
 	ruff format --check .
+	mypy
 	cd apps/web && npm run check
 
 web: ## Start the MapLibre client only

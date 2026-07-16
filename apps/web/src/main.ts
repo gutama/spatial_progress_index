@@ -19,6 +19,8 @@ type GridProperties = {
 type GridCollection = GeoJSON.FeatureCollection<GeoJSON.Polygon, GridProperties>;
 
 const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const docsLink = document.querySelector<HTMLAnchorElement>("#api-docs-link");
+if (docsLink) docsLink.href = `${apiUrl}/docs`;
 let collection: GridCollection | null = null;
 let activeField: ScoreField = "spi";
 let activeZone: Zone = "all";

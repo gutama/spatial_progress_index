@@ -8,3 +8,4 @@ data/curated
 notebooks
 qgis
 *.md
+!README.md

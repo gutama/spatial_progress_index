@@ -1,16 +1,393 @@
 {
   "type": "FeatureCollection",
   "name": "spi_bogor_fictional_sample",
-  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
   "features": [
-    {"type":"Feature","id":"BG-001","properties":{"cell_id":"BG-001","zone":"city","name":"Kota 1","population":5200,"T":41,"A":92,"E":43,"R":51,"I":87,"spi":62.8},"geometry":{"type":"Polygon","coordinates":[[[106.68,-6.67],[106.70,-6.67],[106.70,-6.65],[106.68,-6.65],[106.68,-6.67]]]}},
-    {"type":"Feature","id":"BG-002","properties":{"cell_id":"BG-002","zone":"city","name":"Kota 2","population":4930,"T":45,"A":90,"E":47,"R":55,"I":89,"spi":65.2},"geometry":{"type":"Polygon","coordinates":[[[106.70,-6.665],[106.72,-6.665],[106.72,-6.645],[106.70,-6.645],[106.70,-6.665]]]}},
-    {"type":"Feature","id":"BG-003","properties":{"cell_id":"BG-003","zone":"city","name":"Kota 3","population":4650,"T":43,"A":94,"E":46,"R":52,"I":90,"spi":65.0},"geometry":{"type":"Polygon","coordinates":[[[106.72,-6.66],[106.74,-6.66],[106.74,-6.64],[106.72,-6.64],[106.72,-6.66]]]}},
-    {"type":"Feature","id":"BG-004","properties":{"cell_id":"BG-004","zone":"suburb","name":"Suburban 1","population":3650,"T":59,"A":77,"E":60,"R":58,"I":78,"spi":66.4},"geometry":{"type":"Polygon","coordinates":[[[106.74,-6.655],[106.76,-6.655],[106.76,-6.635],[106.74,-6.635],[106.74,-6.655]]]}},
-    {"type":"Feature","id":"BG-005","properties":{"cell_id":"BG-005","zone":"suburb","name":"Suburban 2","population":3380,"T":63,"A":75,"E":64,"R":61,"I":80,"spi":68.6},"geometry":{"type":"Polygon","coordinates":[[[106.76,-6.65],[106.78,-6.65],[106.78,-6.63],[106.76,-6.63],[106.76,-6.65]]]}},
-    {"type":"Feature","id":"BG-006","properties":{"cell_id":"BG-006","zone":"suburb","name":"Suburban 3","population":3120,"T":61,"A":72,"E":66,"R":60,"I":77,"spi":67.2},"geometry":{"type":"Polygon","coordinates":[[[106.78,-6.645],[106.80,-6.645],[106.80,-6.625],[106.78,-6.625],[106.78,-6.645]]]}},
-    {"type":"Feature","id":"BG-007","properties":{"cell_id":"BG-007","zone":"village","name":"Desa 1","population":2050,"T":72,"A":53,"E":84,"R":73,"I":55,"spi":67.4},"geometry":{"type":"Polygon","coordinates":[[[106.80,-6.64],[106.82,-6.64],[106.82,-6.62],[106.80,-6.62],[106.80,-6.64]]]}},
-    {"type":"Feature","id":"BG-008","properties":{"cell_id":"BG-008","zone":"village","name":"Desa 2","population":1820,"T":75,"A":50,"E":88,"R":76,"I":58,"spi":69.4},"geometry":{"type":"Polygon","coordinates":[[[106.82,-6.635],[106.84,-6.635],[106.84,-6.615],[106.82,-6.615],[106.82,-6.635]]]}},
-    {"type":"Feature","id":"BG-009","properties":{"cell_id":"BG-009","zone":"village","name":"Desa 3","population":1680,"T":70,"A":49,"E":86,"R":72,"I":54,"spi":66.2},"geometry":{"type":"Polygon","coordinates":[[[106.84,-6.63],[106.86,-6.63],[106.86,-6.61],[106.84,-6.61],[106.84,-6.63]]]}}
+    {
+      "type": "Feature",
+      "id": "BG-001",
+      "properties": {
+        "cell_id": "BG-001",
+        "zone": "city",
+        "name": "Kota 1-1",
+        "population": 5580,
+        "T": 39,
+        "A": 88,
+        "E": 43,
+        "R": 52,
+        "I": 88,
+        "spi": 62.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.7,
+              -6.67
+            ],
+            [
+              106.7,
+              -6.65
+            ],
+            [
+              106.68,
+              -6.65
+            ],
+            [
+              106.68,
+              -6.67
+            ],
+            [
+              106.7,
+              -6.67
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-004",
+      "properties": {
+        "cell_id": "BG-004",
+        "zone": "city",
+        "name": "Kota 2-1",
+        "population": 5060,
+        "T": 46,
+        "A": 95,
+        "E": 50,
+        "R": 59,
+        "I": 95,
+        "spi": 69.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.72,
+              -6.6656
+            ],
+            [
+              106.72,
+              -6.6456
+            ],
+            [
+              106.7,
+              -6.6456
+            ],
+            [
+              106.7,
+              -6.6656
+            ],
+            [
+              106.72,
+              -6.6656
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-007",
+      "properties": {
+        "cell_id": "BG-007",
+        "zone": "city",
+        "name": "Kota 3-1",
+        "population": 4540,
+        "T": 44,
+        "A": 93,
+        "E": 48,
+        "R": 57,
+        "I": 93,
+        "spi": 67.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.74,
+              -6.6612
+            ],
+            [
+              106.74,
+              -6.6412
+            ],
+            [
+              106.72,
+              -6.6412
+            ],
+            [
+              106.72,
+              -6.6612
+            ],
+            [
+              106.74,
+              -6.6612
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-010",
+      "properties": {
+        "cell_id": "BG-010",
+        "zone": "suburb",
+        "name": "Suburban 4-1",
+        "population": 4020,
+        "T": 60,
+        "A": 75,
+        "E": 63,
+        "R": 61,
+        "I": 82,
+        "spi": 68.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.76,
+              -6.6568
+            ],
+            [
+              106.76,
+              -6.6368
+            ],
+            [
+              106.74,
+              -6.6368
+            ],
+            [
+              106.74,
+              -6.6568
+            ],
+            [
+              106.76,
+              -6.6568
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-013",
+      "properties": {
+        "cell_id": "BG-013",
+        "zone": "suburb",
+        "name": "Suburban 5-1",
+        "population": 3500,
+        "T": 58,
+        "A": 73,
+        "E": 61,
+        "R": 59,
+        "I": 80,
+        "spi": 66.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.78,
+              -6.6524
+            ],
+            [
+              106.78,
+              -6.6324
+            ],
+            [
+              106.76,
+              -6.6324
+            ],
+            [
+              106.76,
+              -6.6524
+            ],
+            [
+              106.78,
+              -6.6524
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-016",
+      "properties": {
+        "cell_id": "BG-016",
+        "zone": "suburb",
+        "name": "Suburban 6-1",
+        "population": 2980,
+        "T": 65,
+        "A": 80,
+        "E": 68,
+        "R": 66,
+        "I": 87,
+        "spi": 73.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.8,
+              -6.648
+            ],
+            [
+              106.8,
+              -6.628
+            ],
+            [
+              106.78,
+              -6.628
+            ],
+            [
+              106.78,
+              -6.648
+            ],
+            [
+              106.8,
+              -6.648
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-019",
+      "properties": {
+        "cell_id": "BG-019",
+        "zone": "village",
+        "name": "Desa 7-1",
+        "population": 2460,
+        "T": 75,
+        "A": 54,
+        "E": 90,
+        "R": 79,
+        "I": 62,
+        "spi": 72.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.82,
+              -6.6436
+            ],
+            [
+              106.82,
+              -6.6236
+            ],
+            [
+              106.8,
+              -6.6236
+            ],
+            [
+              106.8,
+              -6.6436
+            ],
+            [
+              106.82,
+              -6.6436
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-022",
+      "properties": {
+        "cell_id": "BG-022",
+        "zone": "village",
+        "name": "Desa 8-1",
+        "population": 1940,
+        "T": 73,
+        "A": 52,
+        "E": 88,
+        "R": 77,
+        "I": 60,
+        "spi": 70.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.84,
+              -6.6392
+            ],
+            [
+              106.84,
+              -6.6192
+            ],
+            [
+              106.82,
+              -6.6192
+            ],
+            [
+              106.82,
+              -6.6392
+            ],
+            [
+              106.84,
+              -6.6392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BG-025",
+      "properties": {
+        "cell_id": "BG-025",
+        "zone": "village",
+        "name": "Desa 9-1",
+        "population": 1420,
+        "T": 71,
+        "A": 50,
+        "E": 86,
+        "R": 75,
+        "I": 58,
+        "spi": 68.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.86,
+              -6.6348
+            ],
+            [
+              106.86,
+              -6.6148
+            ],
+            [
+              106.84,
+              -6.6148
+            ],
+            [
+              106.84,
+              -6.6348
+            ],
+            [
+              106.86,
+              -6.6348
+            ]
+          ]
+        ]
+      }
+    }
   ]
 }

@@ -20,6 +20,13 @@ def test_committed_geojson_contract() -> None:
         assert feature["geometry"]["type"] == "Polygon"
 
 
+def test_committed_sample_matches_generator() -> None:
+    from spi.io.sample import sample_feature_collection
+
+    committed = json.loads((ROOT / "data/sample/spi_grid.geojson").read_text(encoding="utf-8"))
+    assert committed == sample_feature_collection()
+
+
 def test_stac_link_graph_and_assets() -> None:
     catalog = json.loads((ROOT / "catalog/catalog.json").read_text())
     collection = json.loads((ROOT / "catalog/spi-bogor-pilot/collection.json").read_text())
